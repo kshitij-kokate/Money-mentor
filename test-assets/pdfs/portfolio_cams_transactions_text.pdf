@@ -1,0 +1,94 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1459 >>
+stream
+BT
+/F1 11 Tf
+50 802 Td (CONSOLIDATED ACCOUNT STATEMENT \(CAMS\) - TRANSACTION VIEW) Tj
+1 0 0 1 0 0 Tm
+50 788 Td (Investor Name: Kshitij Sanjay Kokate) Tj
+1 0 0 1 0 0 Tm
+50 774 Td (PAN: ABCPK1234X) Tj
+1 0 0 1 0 0 Tm
+50 760 Td (Statement Period: 01-Jan-2025 to 31-Dec-2025) Tj
+1 0 0 1 0 0 Tm
+50 746 Td () Tj
+1 0 0 1 0 0 Tm
+50 732 Td (Date  Scheme  NAV  Units  Amount  Balance  Type  Folio) Tj
+1 0 0 1 0 0 Tm
+50 718 Td (01-01-2025  HDFC Flexi Cap Fund Direct Growth  1200.50  10.000  12005.00  10.000  Purchase  Folio:HDFCFOLIOA) Tj
+1 0 0 1 0 0 Tm
+50 704 Td (01-02-2025  HDFC Flexi Cap Fund Direct Growth  1215.10  10.000  12151.00  20.000  SIP  Folio:HDFCFOLIOA) Tj
+1 0 0 1 0 0 Tm
+50 690 Td (01-03-2025  HDFC Flexi Cap Fund Direct Growth  1228.40  5.000  6142.00  25.000  SIP  Folio:HDFCFOLIOA) Tj
+1 0 0 1 0 0 Tm
+50 676 Td (15-04-2025  HDFC Flexi Cap Fund Direct Growth  1235.00  2.000  2470.00  23.000  Redeem  Folio:HDFCFOLIOA) Tj
+1 0 0 1 0 0 Tm
+50 662 Td () Tj
+1 0 0 1 0 0 Tm
+50 648 Td (Date  Scheme  NAV  Units  Amount  Balance  Type  Folio) Tj
+1 0 0 1 0 0 Tm
+50 634 Td (05-01-2025  SBI Bluechip Fund Direct Growth  750.20  20.000  15004.00  20.000  Purchase  Folio:SBIFOLIOB) Tj
+1 0 0 1 0 0 Tm
+50 620 Td (05-02-2025  SBI Bluechip Fund Direct Growth  754.90  20.000  15098.00  40.000  SIP  Folio:SBIFOLIOB) Tj
+1 0 0 1 0 0 Tm
+50 606 Td (05-03-2025  SBI Bluechip Fund Direct Growth  760.00  20.000  15200.00  60.000  SIP  Folio:SBIFOLIOB) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 826 >>
+stream
+BT
+/F1 11 Tf
+50 802 Td (CAMS CONTINUED - PAGE 2) Tj
+1 0 0 1 0 0 Tm
+50 788 Td (Date  Scheme  NAV  Units  Amount  Balance  Type  Folio) Tj
+1 0 0 1 0 0 Tm
+50 774 Td (10-01-2025  ICICI Technology Fund Direct Growth  980.75  15.000  14711.25  15.000  Purchase  Folio:ICICIFOLIOC) Tj
+1 0 0 1 0 0 Tm
+50 760 Td (10-02-2025  ICICI Technology Fund Direct Growth  995.60  15.000  14934.00  30.000  SIP  Folio:ICICIFOLIOC) Tj
+1 0 0 1 0 0 Tm
+50 746 Td (10-03-2025  ICICI Technology Fund Direct Growth  1008.10  10.000  10081.00  40.000  SIP  Folio:ICICIFOLIOC) Tj
+1 0 0 1 0 0 Tm
+50 732 Td (10-04-2025  ICICI Technology Fund Direct Growth  1012.00  5.000  5060.00  35.000  Redeem  Folio:ICICIFOLIOC) Tj
+1 0 0 1 0 0 Tm
+50 718 Td () Tj
+1 0 0 1 0 0 Tm
+50 704 Td (Important: This is sample test data for parser validation.) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000001708 00000 n 
+0000001834 00000 n 
+0000002711 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2837
+%%EOF

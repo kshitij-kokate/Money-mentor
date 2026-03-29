@@ -1,0 +1,21 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "workspaces": [
+    "artifacts/*",
+    "lib/*",
+    "scripts"
+  ],
+  "scripts": {
+    "preinstall": "sh -c 'rm -f package-lock.json; case \"$npm_config_user_agent\" in yarn/*) ;; *) echo \"Use yarn instead\" >&2; exit 1 ;; esac'",
+    "build": "yarn typecheck && yarn workspace @workspace/api-server build && yarn workspace @workspace/money-mentor build && yarn workspace @workspace/mockup-sandbox build",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "yarn typecheck:libs && yarn workspace @workspace/api-server typecheck && yarn workspace @workspace/money-mentor typecheck && yarn workspace @workspace/mockup-sandbox typecheck && yarn workspace @workspace/scripts typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "typescript": "~5.9.2",
+    "prettier": "^3.8.1"
+  }
+}

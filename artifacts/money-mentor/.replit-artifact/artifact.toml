@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI Money Mentor"
+version = "1.0.0"
+id = "artifacts/money-mentor"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24580
+
+[services.development]
+run = "pnpm --filter @workspace/money-mentor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/money-mentor", "run", "build" ]
+publicDir = "artifacts/money-mentor/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24580"
+BASE_PATH = "/"

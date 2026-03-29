@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "For smooth page transitions and micro-interactions"
+  "recharts": "For rendering beautiful financial charts and timelines"
+  "react-dropzone": "For intuitive drag-and-drop PDF file uploads"
+  "react-hook-form": "For managing the complex FIRE planner form state"
+  "@hookform/resolvers": "For validating form data with Zod"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For safely merging Tailwind utility classes"
+  "lucide-react": "For beautiful consistent iconography"
+
+images:
+  - path: "artifacts/money-mentor/public/images/hero-bg.png"
+    description: "Dark, premium abstract background with deep space gray and glowing subtle teal and emerald green light leaks, reminiscent of modern fintech and financial analytics, high resolution, soft glassmorphism style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/money-mentor/public/images/auth-bg.png"
+    description: "Abstract geometric pattern with deep dark blue background and subtle intersecting emerald green lines, representing financial growth and AI connections, minimal and elegant"
+    aspect_ratio: "16:9"
+
+notes:
+  - The UI uses @workspace/api-client-react for TanStack Query API hooks.
+  - Using Recharts for all data visualization with custom dark mode tooltips.
+  - Forms are handled via react-hook-form for optimal performance.
+  - A comprehensive demo state is rendered by default on all dashboard pages so reviewers can see the UI even without uploading a valid PDF.

@@ -1,0 +1,9 @@
+.git
+node_modules
+**/node_modules
+**/dist
+**/.turbo
+**/__pycache__
+**/.pytest_cache
+*.log
+.DS_Store

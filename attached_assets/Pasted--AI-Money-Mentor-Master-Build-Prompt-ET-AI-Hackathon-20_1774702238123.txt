@@ -1,0 +1,1707 @@
+# AI Money Mentor — Master Build Prompt
+# ET AI Hackathon 2026 | PS 9
+# Copy-paste this into Claude Code / Cursor / Windsurf / any AI coding assistant
+
+---
+
+## HOW TO USE THIS PROMPT
+
+Split this into **phases**. Paste each phase prompt into your AI coding assistant one at a time.
+Complete and test each phase before moving to the next.
+
+Recommended tool: **Claude Code** (`claude` CLI) in your project root.
+
+---
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 0 — PROJECT BOOTSTRAP
+# ════════════════════════════════════════════
+
+Paste this first. Run it once.
+
+```
+You are an expert full-stack engineer building "AI Money Mentor" — a PS9 submission for ET AI Hackathon 2026.
+
+Create a complete monorepo project with this exact structure:
+
+ai-money-mentor/
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   └── routes/
+│   │   │       ├── __init__.py
+│   │   │       ├── auth.py
+│   │   │       ├── parse.py
+│   │   │       ├── portfolio.py
+│   │   │       ├── tax.py
+│   │   │       ├── fire.py
+│   │   │       └── market.py
+│   │   ├── agents/
+│   │   │   ├── __init__.py
+│   │   │   ├── orchestrator.py
+│   │   │   ├── mf_xray_agent.py
+│   │   │   ├── tax_agent.py
+│   │   │   └── fire_agent.py
+│   │   ├── parsers/
+│   │   │   ├── __init__.py
+│   │   │   ├── cams_parser.py
+│   │   │   ├── kfintech_parser.py
+│   │   │   └── form16_parser.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── market_data.py
+│   │   │   ├── tax_rules.py
+│   │   │   ├── xirr.py
+│   │   │   └── benchmark.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py
+│   │   │   ├── portfolio.py
+│   │   │   └── task.py
+│   │   ├── schemas/
+│   │   │   ├── __init__.py
+│   │   │   ├── portfolio.py
+│   │   │   ├── tax.py
+│   │   │   └── fire.py
+│   │   ├── core/
+│   │   │   ├── __init__.py
+│   │   │   ├── config.py
+│   │   │   ├── auth.py
+│   │   │   ├── database.py
+│   │   │   └── redis_client.py
+│   │   └── tasks/
+│   │       ├── __init__.py
+│   │       ├── celery_app.py
+│   │       └── parse_tasks.py
+│   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── test_parsers.py
+│   │   ├── test_agents.py
+│   │   └── test_api.py
+│   ├── alembic/
+│   │   └── versions/
+│   ├── requirements.txt
+│   ├── alembic.ini
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── upload/
+│   │   │   ├── portfolio/
+│   │   │   ├── tax/
+│   │   │   ├── fire/
+│   │   │   └── common/
+│   │   ├── pages/
+│   │   ├── store/
+│   │   ├── api/
+│   │   ├── types/
+│   │   └── utils/
+│   ├── public/
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── tailwind.config.js
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+
+RULES:
+- All files must have real, working content — no placeholder comments like "TODO: implement"
+- Python: use Python 3.11 syntax, type hints everywhere, async/await throughout
+- TypeScript: strict mode, no `any` types
+- Every file must be importable without errors
+
+START by creating:
+1. docker-compose.yml with services: backend, frontend, postgres, redis, celery-worker
+2. .env.example with all required environment variables
+3. backend/requirements.txt with all packages
+4. frontend/package.json with all packages
+5. backend/app/core/config.py using pydantic-settings
+6. backend/app/main.py — FastAPI app with CORS, lifespan, all routers included
+
+requirements.txt must include:
+fastapi==0.110.0
+uvicorn[standard]==0.27.0
+pydantic==2.6.0
+pydantic-settings==2.2.0
+sqlalchemy==2.0.28
+asyncpg==0.29.0
+alembic==1.13.1
+redis==5.0.2
+celery==5.3.6
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+pdfplumber==0.10.3
+camelot-py[cv]==0.11.0
+scipy==1.12.0
+numpy==1.26.4
+httpx==0.27.0
+anthropic==0.19.0
+langchain==0.1.9
+langchain-anthropic==0.1.1
+pytest==8.0.2
+pytest-asyncio==0.23.5
+ruff==0.3.0
+
+package.json must include:
+react@^18.2.0, react-dom@^18.2.0, typescript@^5.2.2,
+vite@^5.1.0, @vitejs/plugin-react@^4.2.1,
+tailwindcss@^3.4.1, @tailwindcss/forms@^0.5.7,
+zustand@^4.5.1, @tanstack/react-query@^5.24.1,
+react-router-dom@^6.22.1, recharts@^2.12.1,
+react-dropzone@^14.2.3, axios@^1.6.7, zod@^3.22.4,
+@types/react@^18.2.55, @types/node@^20.11.17
+
+Show me all 6 files with complete content.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 1 — DATABASE & AUTH
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Now implement the database layer and authentication.
+
+TASK 1: SQLAlchemy Models
+Create backend/app/models/ with these files:
+
+user.py — User model:
+- id: UUID primary key (server_default=uuid4)
+- email: String(255), unique, indexed, not null
+- password_hash: String(255), not null
+- risk_profile: Enum('conservative','moderate','aggressive'), default='moderate'
+- created_at: DateTime, server_default=func.now()
+- updated_at: DateTime, onupdate=func.now()
+
+portfolio.py — Portfolio model:
+- id: UUID primary key
+- user_id: UUID ForeignKey(users.id), indexed
+- pdf_hash: String(64) — SHA256 of uploaded PDF
+- parsed_data: JSON — full structured portfolio data
+- total_value: Numeric(15,2)
+- overall_xirr: Numeric(8,4)
+- analyzed_at: DateTime
+
+task.py — Task model (for async PDF parsing):
+- id: UUID primary key (used as task_id)
+- user_id: UUID ForeignKey
+- task_type: Enum('cams_parse','form16_parse','fire_plan')
+- status: Enum('pending','processing','completed','failed')
+- result: JSON nullable
+- error_message: String(500) nullable
+- created_at, completed_at: DateTime
+
+TASK 2: Database connection
+backend/app/core/database.py:
+- Async SQLAlchemy engine using asyncpg
+- AsyncSession factory
+- Base declarative base
+- get_db() dependency that yields AsyncSession with proper cleanup
+- create_all_tables() async function for startup
+
+TASK 3: Auth system
+backend/app/core/auth.py:
+- hash_password(password: str) -> str using bcrypt
+- verify_password(plain: str, hashed: str) -> bool
+- create_access_token(data: dict, expires_delta: timedelta = 24h) -> str
+- verify_token(token: str) -> dict — raises HTTPException(401) if invalid
+- get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: AsyncSession) -> User
+
+backend/app/api/routes/auth.py with endpoints:
+POST /auth/register — body: {email, password, risk_profile}
+  - Check email not already registered
+  - Hash password
+  - Create user in DB
+  - Return {user_id, email, access_token}
+
+POST /auth/login — body: {email, password}
+  - Verify credentials
+  - Return {access_token, token_type: "bearer", user_id}
+
+GET /auth/me — requires JWT
+  - Return current user profile
+
+TASK 4: Alembic setup
+- alembic.ini pointing to DATABASE_URL from env
+- alembic/env.py with async support, importing all models
+- First migration: 001_create_users_portfolios_tasks.py
+
+All code must be production-quality with proper error handling, logging, and type hints.
+Show all files with complete content.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 2 — PDF PARSERS
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Now implement the PDF parsing layer.
+
+TASK 1: CAMS Parser (backend/app/parsers/cams_parser.py)
+
+A CAMS consolidated account statement is a multi-page PDF with this structure:
+- Investor details section at the top
+- Multiple fund sections, each with: Fund Name, Folio Number, a transaction table
+- Transaction table columns: Date | Transaction Type | Amount (Dr/Cr) | Units | NAV | Unit Balance | Value
+
+Implement CAMSParser class with:
+
+async def parse(self, pdf_bytes: bytes) -> CAMSParseResult:
+    """
+    Main parsing method. Returns structured portfolio data.
+    Strategy:
+    1. Try pdfplumber text extraction first
+    2. Extract all text, identify fund sections by pattern matching
+    3. For each fund section, extract transactions
+    4. Normalize scheme names to ISINs using AMFI lookup
+    5. If extraction fails (< 3 transactions found), fall back to LLM parsing
+    """
+
+def _extract_fund_sections(self, text: str) -> list[dict]:
+    """
+    Pattern: fund sections start with lines like:
+    "Folio No: 12345678 / 0  PAN: XXXXX1234X"
+    Use regex to split text into per-fund chunks
+    """
+
+def _parse_transaction_table(self, section_text: str) -> list[Transaction]:
+    """
+    Parse transaction rows. Handle formats:
+    DD-Mon-YYYY | Purchase/Redemption/SIP | 5000.00 | 12.345 | 45.678 | 109.876 | 5000.00
+    Handle continuation lines, header rows, footer totals
+    """
+
+def _normalize_scheme_name(self, raw_name: str) -> str:
+    """
+    Clean fund names: remove 'Regular Plan', 'Growth Option', extra whitespace
+    Return standardized name for ISIN lookup
+    """
+
+async def _fallback_llm_parse(self, pdf_text: str) -> CAMSParseResult:
+    """
+    Call Anthropic API with structured extraction prompt.
+    System prompt: You are a financial document parser. Extract mutual fund portfolio data.
+    Return ONLY valid JSON matching the CAMSParseResult schema. No explanation.
+    """
+
+Pydantic schemas for parser output:
+class Transaction(BaseModel):
+    date: date
+    type: Literal['purchase','redemption','switch_in','switch_out','dividend','sip']
+    amount: Decimal
+    units: Decimal
+    nav: Decimal
+    unit_balance: Decimal
+
+class SchemeHolding(BaseModel):
+    isin: str | None
+    scheme_name: str
+    amc: str
+    category: str | None  # Large Cap, Mid Cap, ELSS, etc.
+    folio_number: str
+    transactions: list[Transaction]
+    current_units: Decimal
+    current_nav: Decimal | None  # fetched live
+    current_value: Decimal | None
+    purchase_cost: Decimal
+    xirr: Decimal | None
+
+class CAMSParseResult(BaseModel):
+    schemes: list[SchemeHolding]
+    total_invested: Decimal
+    total_current_value: Decimal | None
+    as_of_date: date
+    investor_name: str | None
+    pan: str | None  # Store only last 4 chars for display
+
+TASK 2: Form 16 Parser (backend/app/parsers/form16_parser.py)
+
+Form 16 has two parts:
+- Part A: Employer TDS certificate (employer details, TDS deducted quarterly)
+- Part B: Salary breakup (gross salary, allowances, deductions declared)
+
+Implement Form16Parser:
+
+async def parse(self, pdf_bytes: bytes) -> Form16ParseResult:
+    """
+    Extract salary, TDS, and declared deductions.
+    Part B has a structured table — use pdfplumber.
+    Fall back to LLM if table extraction fails.
+    """
+
+Key fields to extract:
+- gross_salary: Decimal
+- basic_salary: Decimal
+- hra_received: Decimal
+- special_allowance: Decimal
+- tds_deducted: Decimal
+- employer_pf: Decimal
+- employee_pf: Decimal (declared 80C)
+- declared_80c: Decimal (PPF/ELSS/LIC declared by employee)
+- declared_80d: Decimal (health insurance)
+- declared_hra_exemption: Decimal
+- financial_year: str  # "2024-25"
+- employer_name: str
+- employee_pan: str | None  # mask as XXXXX1234X
+
+TASK 3: Celery Task Setup (backend/app/tasks/)
+
+celery_app.py:
+- Celery instance with Redis broker and backend
+- Auto-discover tasks
+
+parse_tasks.py:
+@celery_app.task(bind=True, max_retries=3)
+def parse_cams_task(self, task_id: str, pdf_bytes_b64: str, user_id: str):
+    """
+    1. Decode base64 PDF bytes
+    2. Run CAMSParser().parse()
+    3. Fetch current NAVs for all ISINs from AMFI
+    4. Calculate current values
+    5. Update Task record in DB with result
+    6. Delete PDF bytes from memory
+    """
+
+@celery_app.task(bind=True, max_retries=3)
+def parse_form16_task(self, task_id: str, pdf_bytes_b64: str, user_id: str):
+    """Similar for Form 16"""
+
+TASK 4: Parse API Route (backend/app/api/routes/parse.py)
+
+POST /api/parse/cams
+- Accept multipart/form-data with file field
+- Validate: PDF only, max 10MB
+- Check SHA256 hash — if same PDF already parsed for this user, return cached result
+- Create Task record (status=pending)
+- Submit parse_cams_task.delay() to Celery
+- Return {task_id, status: "pending", message: "Processing your portfolio..."}
+
+GET /api/tasks/{task_id}
+- Return task status
+- If completed: return full result payload
+- If failed: return error message
+- Include progress percentage if available
+
+POST /api/parse/form16
+- Same pattern as CAMS upload
+
+All parsers must handle gracefully:
+- Password-protected PDFs (return clear error)
+- Corrupted files
+- Unsupported statement formats
+- Network failures during AMFI NAV fetch
+
+Write complete, runnable code for all files.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 3 — MF X-RAY AGENT
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Now implement the MF Portfolio X-Ray agent.
+
+TASK 1: XIRR Calculator (backend/app/services/xirr.py)
+
+Implement XIRR using scipy:
+
+def calculate_xirr(cashflows: list[tuple[date, Decimal]]) -> Decimal:
+    """
+    cashflows: list of (date, amount) tuples
+    Negative amount = cash outflow (purchase)
+    Positive amount = cash inflow (redemption or current value)
+    
+    Algorithm:
+    1. Convert dates to day counts from first transaction
+    2. Define NPV function: sum(cf / (1+r)^(days/365))
+    3. Use scipy.optimize.brentq to find r where NPV=0
+    4. Search range: -0.99 to 10.0 (handles -99% to 1000% returns)
+    5. Handle edge cases: single cashflow, all same date, no redemption
+    
+    Return: annualized XIRR as Decimal, e.g., 0.1456 means 14.56%
+    Raise ValueError if XIRR cannot be computed (e.g., never invested)
+    """
+
+def calculate_absolute_returns(purchase_cost: Decimal, current_value: Decimal) -> Decimal:
+    """Simple absolute return percentage"""
+
+def calculate_cagr(purchase_cost: Decimal, current_value: Decimal, years: float) -> Decimal:
+    """CAGR for lump sum investments"""
+
+TASK 2: Market Data Service (backend/app/services/market_data.py)
+
+class MarketDataService:
+    BASE_URL = "https://api.mfapi.in"  # Free AMFI NAV API
+    AMFI_MASTER = "https://www.amfiindia.com/spages/NAVAll.txt"
+    
+    async def get_current_nav(self, isin: str) -> Decimal | None:
+        """
+        Fetch latest NAV for an ISIN from mfapi.in
+        Endpoint: GET https://api.mfapi.in/mf/{scheme_code}
+        Cache result in Redis for 4 hours (NAV updates once daily)
+        """
+    
+    async def get_nav_history(self, isin: str, from_date: date, to_date: date) -> list[dict]:
+        """
+        Fetch historical NAV data for benchmark comparison
+        Returns list of {date, nav} dicts
+        """
+    
+    async def get_scheme_master(self) -> dict[str, dict]:
+        """
+        Download AMFI scheme master file
+        Parse: SchemeCode|ISINDivPayout|ISINDivReinvestment|ISINGrowth|SchemeName|NetAssetValue|Date
+        Build lookup: isin -> {scheme_code, scheme_name, amc, category}
+        Cache in Redis for 24 hours
+        """
+    
+    async def get_fund_portfolio(self, isin: str) -> list[dict]:
+        """
+        Get top holdings for overlap analysis
+        Source: AMFI monthly portfolio disclosure
+        URL pattern: https://www.amfiindia.com/modules/PortfolioHoldings
+        Parse holdings table: Company Name | Quantity | Market Value | % to Net Assets
+        Cache for 24 hours (monthly data)
+        Returns: list of {stock_name, isin, percentage} dicts
+        """
+    
+    async def get_index_returns(self, index: str = "NIFTY_50", 
+                                 from_date: date, to_date: date) -> Decimal:
+        """
+        Get benchmark index CAGR for comparison period
+        Use NSE data or calculate from Nifty 50 ETF NAV history
+        """
+
+TASK 3: MF X-Ray Agent (backend/app/agents/mf_xray_agent.py)
+
+class MFXRayAgent:
+    
+    async def analyze(self, portfolio: CAMSParseResult, risk_profile: str) -> XRayResult:
+        """
+        Main analysis method. Runs all sub-analyses concurrently.
+        """
+        # Fetch current NAVs and update current values
+        await self._update_current_values(portfolio)
+        
+        # Run all analyses concurrently
+        xirr_results, overlap_matrix, expense_data, benchmark = await asyncio.gather(
+            self._calculate_all_xirrs(portfolio),
+            self._calculate_overlap_matrix(portfolio),
+            self._calculate_expense_drag(portfolio),
+            self._get_benchmark_comparison(portfolio)
+        )
+        
+        # Generate AI rebalancing plan
+        rebalancing_plan = await self._generate_rebalancing_plan(
+            portfolio, xirr_results, overlap_matrix, expense_data, risk_profile
+        )
+        
+        return XRayResult(
+            schemes=xirr_results,
+            overlap_matrix=overlap_matrix,
+            expense_drag=expense_data,
+            benchmark_comparison=benchmark,
+            rebalancing_plan=rebalancing_plan,
+            overall_xirr=self._calculate_portfolio_xirr(portfolio),
+            health_score=self._calculate_health_score(xirr_results, overlap_matrix, expense_data)
+        )
+    
+    async def _calculate_overlap_matrix(self, portfolio: CAMSParseResult) -> OverlapMatrix:
+        """
+        For each pair of funds:
+        1. Fetch top-50 holdings (stock ISINs) for each fund
+        2. Overlap % = |intersection| / |union| * 100
+        3. Flag pairs with overlap > 60% as HIGH_DUPLICATION
+        
+        Return: dict of {(fund_a_isin, fund_b_isin): overlap_percentage}
+        Also return: list of duplicate groups (funds that are >60% overlapping)
+        """
+    
+    async def _calculate_expense_drag(self, portfolio: CAMSParseResult) -> ExpenseDragResult:
+        """
+        For each scheme:
+        1. Get expense ratio from AMFI data
+        2. Annual drag = current_value * expense_ratio / 100
+        3. Compare: regular plan expense ratio vs direct plan equivalent
+        4. Calculate total annual cost in rupees
+        
+        Return: per-fund expense data + total portfolio annual cost
+        """
+    
+    async def _generate_rebalancing_plan(self, portfolio, xirr_results, 
+                                           overlap, expense, risk_profile) -> RebalancingPlan:
+        """
+        Build structured prompt for Claude:
+        
+        System: You are a SEBI-registered investment advisor assistant generating 
+        educational portfolio analysis. Return ONLY valid JSON. No disclaimers in JSON.
+        
+        User: Analyze this portfolio and suggest rebalancing:
+        Portfolio: {portfolio_json}
+        XIRR per fund: {xirr_json}  
+        Overlap matrix: {overlap_json}
+        Expense ratios: {expense_json}
+        Investor risk profile: {risk_profile}
+        
+        Return JSON with schema:
+        {
+          "summary": "2-sentence portfolio health summary",
+          "actions": [
+            {
+              "type": "sell|buy|switch|hold",
+              "scheme_name": "...",
+              "reason": "...",
+              "suggested_amount": 50000,
+              "priority": "high|medium|low"
+            }
+          ],
+          "target_allocation": {
+            "large_cap": 40,
+            "mid_cap": 30,
+            "small_cap": 15,
+            "debt": 10,
+            "other": 5
+          },
+          "key_issues": ["issue1", "issue2"],
+          "health_score": 72
+        }
+        
+        Parse and validate response with Pydantic before returning.
+        If JSON is invalid, retry once with a correction prompt.
+        """
+
+Pydantic schemas (backend/app/schemas/portfolio.py):
+
+class XRayResult(BaseModel):
+    overall_xirr: Decimal
+    health_score: int  # 0-100
+    schemes: list[SchemeXRayResult]
+    overlap_matrix: dict[str, dict[str, float]]  # fund_a -> fund_b -> overlap_%
+    high_overlap_pairs: list[OverlapPair]
+    expense_drag: ExpenseDragResult
+    benchmark_comparison: BenchmarkResult
+    rebalancing_plan: RebalancingPlan
+    disclaimer: str = "This analysis is generated by AI for educational purposes only..."
+
+TASK 4: Portfolio API Route (backend/app/api/routes/portfolio.py)
+
+POST /api/portfolio/xray
+- Requires JWT
+- Body: {task_id: str} — the completed CAMS parse task
+- Load parsed portfolio from task result
+- Run MFXRayAgent().analyze()
+- Save result to Portfolio table
+- Return XRayResult
+
+GET /api/portfolio/history
+- Requires JWT
+- Return list of user's past portfolio analyses (date, total_value, xirr, health_score)
+
+Write complete, runnable code for all files.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 4 — TAX WIZARD AGENT
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Now implement the Tax Wizard agent.
+
+TASK 1: Tax Rules Service (backend/app/services/tax_rules.py)
+
+Hardcode FY 2025-26 tax slabs (from official IT Department gazette):
+
+OLD_REGIME_SLABS = [
+    (0, 250000, 0.00),       # 0-2.5L: 0%
+    (250000, 500000, 0.05),  # 2.5-5L: 5%
+    (500000, 1000000, 0.20), # 5-10L: 20%
+    (1000000, float('inf'), 0.30),  # 10L+: 30%
+]
+
+NEW_REGIME_SLABS_FY2526 = [
+    (0, 400000, 0.00),       # 0-4L: 0%
+    (400000, 800000, 0.05),  # 4-8L: 5%
+    (800000, 1200000, 0.10), # 8-12L: 10%
+    (1200000, 1600000, 0.15),# 12-16L: 15%
+    (1600000, 2000000, 0.20),# 16-20L: 20%
+    (2000000, 2400000, 0.25),# 20-24L: 25%
+    (2400000, float('inf'), 0.30),  # 24L+: 30%
+]
+
+SURCHARGE_RATES = {
+    5000000: 0.10,   # 50L-1Cr: 10%
+    10000000: 0.15,  # 1-2Cr: 15%
+    20000000: 0.25,  # 2-5Cr: 25%
+    50000000: 0.37,  # 5Cr+: 37% (old regime only)
+}
+
+DEDUCTION_LIMITS = {
+    "80C": 150000,
+    "80D_self_below60": 25000,
+    "80D_self_above60": 50000,
+    "80D_parents_below60": 25000,
+    "80D_parents_above60": 50000,
+    "NPS_80CCD1B": 50000,
+    "standard_deduction_old": 50000,
+    "standard_deduction_new": 75000,
+    "HRA_exemption": None,  # Calculated separately
+}
+
+def calculate_tax_old_regime(
+    gross_salary: Decimal,
+    hra_received: Decimal,
+    rent_paid: Decimal,
+    city_type: str,  # 'metro' | 'non_metro'
+    deductions_80c: Decimal,
+    deductions_80d: Decimal,
+    nps_contribution: Decimal,
+    employer_pf: Decimal,
+    employee_pf: Decimal,
+) -> TaxCalculationResult:
+    """
+    Step 1: Calculate HRA exemption (min of 3 values):
+      a) Actual HRA received
+      b) 50% (metro) or 40% (non-metro) of basic salary
+      c) Rent paid - 10% of basic salary
+    
+    Step 2: Calculate total income
+    gross_salary - hra_exemption - standard_deduction(50000)
+    
+    Step 3: Apply deductions
+    - 80C: min(deductions_80c + employee_pf, 150000)
+    - 80D: min(deductions_80d, limit based on age)
+    - 80CCD(1B): min(nps_contribution, 50000)
+    
+    Step 4: Calculate taxable income
+    
+    Step 5: Apply slabs
+    
+    Step 6: Add health & education cess (4%)
+    
+    Step 7: Apply surcharge if applicable
+    
+    Return TaxCalculationResult with full breakdown
+    """
+
+def calculate_tax_new_regime(gross_salary: Decimal) -> TaxCalculationResult:
+    """
+    New regime: only standard deduction of 75000 allowed
+    No 80C, 80D, HRA exemption
+    Apply new regime slabs + 4% cess
+    Special: Marginal relief for incomes just above 12L
+    (Tax rebate u/s 87A: zero tax if taxable income <= 12L in new regime)
+    """
+
+class TaxCalculationResult(BaseModel):
+    regime: Literal['old', 'new']
+    gross_income: Decimal
+    total_deductions: Decimal
+    taxable_income: Decimal
+    base_tax: Decimal
+    surcharge: Decimal
+    cess: Decimal
+    total_tax: Decimal
+    effective_rate: Decimal  # percentage
+    deduction_breakdown: dict[str, Decimal]
+    monthly_tds_required: Decimal
+
+TASK 2: Tax Wizard Agent (backend/app/agents/tax_agent.py)
+
+class TaxWizardAgent:
+    
+    async def analyze(self, form16: Form16ParseResult, 
+                      additional_inputs: TaxWizardInput) -> TaxWizardResult:
+        """
+        additional_inputs: rent_paid, city_type, age, parents_age,
+                           additional_80c_investments, risk_profile
+        """
+        
+        # Calculate both regimes
+        old_result = tax_rules.calculate_tax_old_regime(
+            gross_salary=form16.gross_salary,
+            hra_received=form16.hra_received,
+            deductions_80c=form16.declared_80c + additional_inputs.additional_80c,
+            # ... all params
+        )
+        new_result = tax_rules.calculate_tax_new_regime(form16.gross_salary)
+        
+        # Find missed deductions
+        missed = await self._find_missed_deductions(form16, old_result, additional_inputs)
+        
+        # Generate savings recommendations
+        recommendations = await self._generate_instrument_recommendations(
+            missed_deductions=missed,
+            risk_profile=additional_inputs.risk_profile,
+            investment_capacity=additional_inputs.monthly_surplus * 12
+        )
+        
+        # Recommend regime
+        recommended_regime = 'old' if old_result.total_tax < new_result.total_tax else 'new'
+        tax_savings = abs(old_result.total_tax - new_result.total_tax)
+        
+        return TaxWizardResult(
+            old_regime=old_result,
+            new_regime=new_result,
+            recommended_regime=recommended_regime,
+            regime_tax_savings=tax_savings,
+            missed_deductions=missed,
+            instrument_recommendations=recommendations,
+            total_potential_savings=sum(m.tax_saving for m in missed)
+        )
+    
+    def _find_missed_deductions(self, form16, old_result, inputs) -> list[MissedDeduction]:
+        """
+        Compare user's actual deductions against maximum allowed:
+        
+        80C gap: 150000 - (form16.declared_80c + form16.employee_pf)
+        If gap > 0 → missed 80C deduction
+        
+        80D gap: check if health insurance declared; if not → missed 80D
+        
+        NPS gap: check if 80CCD(1B) used; if not → ₹50,000 additional available
+        
+        HRA: if paying rent but HRA not maximized → calculate gap
+        
+        For each missed deduction, calculate:
+        tax_saving = gap_amount * marginal_tax_rate
+        """
+    
+    async def _generate_instrument_recommendations(self, missed_deductions, 
+                                                     risk_profile, capacity) -> list[Instrument]:
+        """
+        Call Claude to rank tax-saving instruments:
+        
+        System: You are a tax advisor. Return ONLY JSON array. No explanation.
+        
+        User: Recommend tax-saving instruments for:
+        Missed 80C: ₹{amount}
+        Missed 80D: ₹{amount}  
+        Risk profile: {risk_profile}
+        Annual investment capacity: ₹{capacity}
+        
+        Return: [{
+          "name": "ELSS Mutual Fund",
+          "category": "80C",
+          "max_deduction": 150000,
+          "suggested_amount": 50000,
+          "lock_in_years": 3,
+          "expected_return_range": "10-14%",
+          "risk_level": "moderate",
+          "liquidity": "low",
+          "why_recommended": "Best returns among 80C options for moderate risk investors",
+          "example_funds": ["Mirae Asset Tax Saver", "Axis Long Term Equity"]
+        }]
+        Sort by: suitability for this user's risk profile and highest tax savings.
+        """
+
+Pydantic schemas (backend/app/schemas/tax.py):
+TaxWizardInput, TaxWizardResult, MissedDeduction, Instrument
+
+TASK 3: Tax API Route (backend/app/api/routes/tax.py)
+
+POST /api/tax/analyze
+- Body: {task_id: str (form16 parse task), additional_inputs: TaxWizardInput}
+- Run TaxWizardAgent().analyze()
+- Return TaxWizardResult
+
+POST /api/tax/quick-estimate
+- Body: {annual_income: Decimal} — no Form 16 needed
+- Run quick estimate for both regimes with minimal inputs
+- Useful for demo without a real Form 16
+
+Write complete, runnable code for all files.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 5 — FIRE PLANNER AGENT
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Now implement the FIRE Path Planner agent.
+
+TASK 1: Financial Math Engine (backend/app/services/fire_math.py)
+
+def future_value(present_value: Decimal, rate: Decimal, years: int) -> Decimal:
+    """FV = PV * (1 + r)^n"""
+
+def sip_amount_required(future_value: Decimal, rate: Decimal, months: int) -> Decimal:
+    """
+    SIP PMT formula: P = FV * r / ((1+r)^n - 1)
+    where r = monthly rate = annual_rate / 12
+    """
+
+def lumpsum_required(future_value: Decimal, rate: Decimal, years: int) -> Decimal:
+    """PV = FV / (1+r)^n"""
+
+def calculate_retirement_corpus_needed(
+    monthly_expenses_today: Decimal,
+    years_to_retirement: int,
+    years_in_retirement: int,
+    inflation_rate: Decimal = Decimal("0.06"),  # 6% India inflation
+    post_retirement_return: Decimal = Decimal("0.07")
+) -> Decimal:
+    """
+    Step 1: Monthly expenses at retirement (inflation adjusted)
+    monthly_at_retirement = monthly_expenses * (1+inflation)^years_to_retirement
+    
+    Step 2: Annual expenses at retirement
+    
+    Step 3: Corpus needed to sustain for retirement_years
+    Use present value of annuity formula:
+    Corpus = annual_expense * [1 - (1+r)^-n] / r
+    where r = real return = post_retirement_return - inflation
+    """
+
+def calculate_asset_allocation(age: int) -> AssetAllocation:
+    """
+    Glide path: equity = 100 - age (floored at 30%, capped at 90%)
+    debt = 100 - equity - gold
+    gold = 5-10% always
+    
+    Adjust for risk profile:
+    - aggressive: add 10% to equity
+    - conservative: subtract 10% from equity
+    """
+
+def calculate_emergency_fund(monthly_expenses: Decimal) -> Decimal:
+    """Target: 6 months expenses"""
+
+def calculate_insurance_coverage_needed(
+    annual_income: Decimal,
+    dependents: int,
+    existing_coverage: Decimal,
+    years_to_retirement: int
+) -> Decimal:
+    """
+    Term insurance: 10-15x annual income
+    Subtract existing coverage
+    """
+
+TASK 2: FIRE Planner Agent (backend/app/agents/fire_agent.py)
+
+class FIREPlannerAgent:
+    
+    async def create_plan(self, inputs: FIREInputs) -> FIREPlan:
+        """
+        inputs: age, monthly_income, monthly_expenses, existing_corpus,
+                existing_sip_amount, risk_profile, retirement_age,
+                goals: [{name, target_amount, target_year, priority}]
+        """
+        
+        years_to_retirement = inputs.retirement_age - inputs.age
+        monthly_surplus = inputs.monthly_income - inputs.monthly_expenses - inputs.existing_sip
+        
+        # Calculate retirement corpus needed
+        retirement_corpus = calculate_retirement_corpus_needed(
+            monthly_expenses_today=inputs.monthly_expenses,
+            years_to_retirement=years_to_retirement,
+            years_in_retirement=30  # assume 85 - retirement_age
+        )
+        
+        # Calculate existing corpus growth
+        corpus_at_retirement = future_value(
+            inputs.existing_corpus, 
+            Decimal("0.12"),  # assumed equity return
+            years_to_retirement
+        )
+        
+        # Gap analysis
+        retirement_gap = max(0, retirement_corpus - corpus_at_retirement)
+        retirement_sip_needed = sip_amount_required(
+            retirement_gap, Decimal("0.12"), years_to_retirement * 12
+        )
+        
+        # Goal-wise SIP calculation
+        goal_plans = []
+        for goal in inputs.goals:
+            years_to_goal = goal.target_year - datetime.now().year
+            inflation_adjusted_amount = future_value(goal.target_amount, Decimal("0.06"), years_to_goal)
+            sip_for_goal = sip_amount_required(inflation_adjusted_amount, Decimal("0.12"), years_to_goal * 12)
+            goal_plans.append(GoalPlan(
+                goal=goal,
+                inflation_adjusted_target=inflation_adjusted_amount,
+                monthly_sip_required=sip_for_goal,
+                total_sip_invested=sip_for_goal * years_to_goal * 12,
+                estimated_returns=inflation_adjusted_amount - (sip_for_goal * years_to_goal * 12)
+            ))
+        
+        # Total SIP needed
+        total_sip_needed = retirement_sip_needed + sum(g.monthly_sip_required for g in goal_plans)
+        sip_gap = max(0, total_sip_needed - inputs.existing_sip)
+        
+        # Asset allocation per decade
+        allocation_today = calculate_asset_allocation(inputs.age)
+        allocation_at_retirement = calculate_asset_allocation(inputs.retirement_age)
+        
+        # Emergency fund and insurance gaps
+        emergency_fund_needed = calculate_emergency_fund(inputs.monthly_expenses)
+        emergency_fund_gap = max(0, emergency_fund_needed - inputs.existing_emergency_fund)
+        
+        # Generate narrative with Claude
+        narrative = await self._generate_narrative(inputs, goal_plans, total_sip_needed, sip_gap)
+        
+        return FIREPlan(
+            retirement_corpus_needed=retirement_corpus,
+            existing_corpus_projected=corpus_at_retirement,
+            retirement_gap=retirement_gap,
+            retirement_sip_needed=retirement_sip_needed,
+            goal_plans=goal_plans,
+            total_sip_needed=total_sip_needed,
+            existing_sip=inputs.existing_sip_amount,
+            additional_sip_needed=sip_gap,
+            monthly_surplus=monthly_surplus,
+            sip_feasible=sip_gap <= monthly_surplus,
+            asset_allocation_today=allocation_today,
+            asset_allocation_at_retirement=allocation_at_retirement,
+            emergency_fund_gap=emergency_fund_gap,
+            insurance_gap=insurance_gap,
+            timeline_milestones=self._build_milestones(inputs, goal_plans),
+            narrative=narrative,
+            disclaimer="This is a projection based on assumed returns. Actual returns may vary."
+        )
+    
+    async def _generate_narrative(self, inputs, goal_plans, total_sip, gap) -> str:
+        """
+        Claude prompt for plain-English narrative:
+        
+        System: You are a friendly financial advisor writing a personalized financial roadmap.
+        Write in simple, encouraging language suitable for first-time investors.
+        Be specific with numbers. Keep under 300 words.
+        
+        User: Write a financial independence roadmap for:
+        Age: {age}, Retirement age: {retirement_age}
+        Monthly income: ₹{income}, Monthly expenses: ₹{expenses}
+        Goals: {goals_summary}
+        Additional SIP needed: ₹{gap}/month
+        Current surplus: ₹{surplus}/month
+        
+        Address: Is the plan achievable? What's the most important action to take first?
+        """
+
+Pydantic schemas (backend/app/schemas/fire.py):
+FIREInputs, FIREPlan, GoalPlan, AssetAllocation, TimelineMilestone
+
+TASK 3: FIRE API Route (backend/app/api/routes/fire.py)
+
+POST /api/fire/plan
+- Body: FIREInputs
+- Run FIREPlannerAgent().create_plan()
+- Save to fire_plans table
+- Return FIREPlan
+
+GET /api/fire/plans
+- Return user's saved FIRE plans with timestamps
+
+Write complete, runnable code for all files.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 6 — ORCHESTRATOR & AGENT AUDIT
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Implement the orchestrator and agent audit system.
+
+TASK 1: Orchestrator (backend/app/agents/orchestrator.py)
+
+class AgentOrchestrator:
+    """
+    Central coordinator. Handles routing, error recovery, caching, and audit logging.
+    """
+    
+    def __init__(self, db: AsyncSession, redis: Redis, user_id: str):
+        self.db = db
+        self.redis = redis
+        self.user_id = user_id
+        self.audit_log = []
+    
+    async def run_xray(self, task_id: str, risk_profile: str) -> XRayResult:
+        await self._log_start("mf_xray", {"task_id": task_id})
+        try:
+            # Check cache first
+            cache_key = f"xray:{task_id}"
+            cached = await self.redis.get(cache_key)
+            if cached:
+                await self._log_cache_hit("mf_xray")
+                return XRayResult.model_validate_json(cached)
+            
+            # Load parsed portfolio from task
+            task = await self._get_task(task_id)
+            portfolio = CAMSParseResult.model_validate(task.result)
+            
+            # Run agent with timeout
+            agent = MFXRayAgent(market_data=MarketDataService())
+            result = await asyncio.wait_for(
+                agent.analyze(portfolio, risk_profile),
+                timeout=60.0
+            )
+            
+            # Cache result for 1 hour
+            await self.redis.setex(cache_key, 3600, result.model_dump_json())
+            
+            await self._log_success("mf_xray", result)
+            return result
+            
+        except asyncio.TimeoutError:
+            await self._log_error("mf_xray", "Agent timeout after 60s")
+            raise HTTPException(503, "Analysis taking too long. Please try again.")
+        except Exception as e:
+            await self._log_error("mf_xray", str(e))
+            raise
+        finally:
+            await self._flush_audit_log()
+    
+    async def _log_start(self, agent_name: str, inputs: dict):
+        """Log agent invocation start"""
+        self.audit_log.append({
+            "agent": agent_name, "event": "start",
+            "user_id": self.user_id,
+            "input_summary": str(inputs)[:200],
+            "timestamp": datetime.utcnow().isoformat()
+        })
+    
+    async def _log_success(self, agent_name: str, result):
+        """Log agent success with output summary"""
+        self.audit_log.append({
+            "agent": agent_name, "event": "success",
+            "output_summary": f"XIRR: {getattr(result, 'overall_xirr', 'N/A')}",
+            "timestamp": datetime.utcnow().isoformat()
+        })
+    
+    async def _log_error(self, agent_name: str, error: str):
+        """Log agent failure"""
+        self.audit_log.append({
+            "agent": agent_name, "event": "error",
+            "error": error,
+            "timestamp": datetime.utcnow().isoformat()
+        })
+    
+    async def _flush_audit_log(self):
+        """Write all buffered log entries to database"""
+        for entry in self.audit_log:
+            db_log = AgentLog(
+                user_id=self.user_id,
+                agent_name=entry["agent"],
+                event=entry["event"],
+                details=entry,
+                created_at=datetime.utcnow()
+            )
+            self.db.add(db_log)
+        await self.db.commit()
+        self.audit_log.clear()
+
+TASK 2: Add AgentLog model (backend/app/models/task.py — add to existing file)
+
+class AgentLog(Base):
+    __tablename__ = "agent_logs"
+    id: UUID
+    user_id: UUID ForeignKey
+    agent_name: String(50)
+    event: String(20)  # start, success, error, cache_hit
+    details: JSON
+    created_at: DateTime
+
+TASK 3: Rate limiting middleware
+
+backend/app/core/rate_limiter.py:
+- Use Redis to track request counts per user
+- Limits: 10 PDF uploads per user per day, 100 API calls per hour
+- Return 429 with Retry-After header when limit exceeded
+- Exempt /health and /auth endpoints
+
+Add middleware to main.py.
+
+Write complete, runnable code for all files.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 7 — REACT FRONTEND (CORE)
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Now implement the React frontend.
+
+Build all components with professional UI using TailwindCSS.
+Color scheme: Teal (#0F6E56) primary, Amber (#854F0B) accent, clean white backgrounds.
+Use Recharts for all charts. Mobile-first responsive design.
+
+TASK 1: App shell (frontend/src/)
+
+App.tsx — Router setup:
+Routes:
+/ → HomePage
+/upload → UploadPage  
+/portfolio/:taskId → PortfolioPage
+/tax → TaxPage
+/fire → FIREPage
+/auth/login → LoginPage
+/auth/register → RegisterPage
+
+Protected route wrapper — redirects to /auth/login if no JWT.
+
+frontend/src/api/client.ts:
+- Axios instance with baseURL from VITE_API_URL env variable
+- Request interceptor: attach JWT from localStorage
+- Response interceptor: on 401 → clear token, redirect to /auth/login
+- On 503 → show user-friendly error toast
+
+frontend/src/store/authStore.ts (Zustand):
+- token: string | null
+- user: {id, email, riskProfile} | null
+- setAuth(token, user)
+- clearAuth()
+- isAuthenticated: computed
+
+TASK 2: Upload Hub (frontend/src/pages/UploadPage.tsx)
+
+Full-page upload experience with:
+- Two drop zones side by side:
+  Left: "Upload CAMS Statement" (accept PDF only)
+  Right: "Upload Form 16" (accept PDF only)
+- Each zone shows: drag icon, instruction text, accepted format, max size
+- On file drop: validate extension and size, show error if invalid
+- On valid file: show filename, size, and "Analyzing..." progress
+- Progress component: spinner + status messages that update every 2s by polling /api/tasks/{id}
+  Status messages: "Extracting transactions..." → "Fetching current NAVs..." → "Running analysis..."
+- On completion: navigate to results page
+- Error state: clear error message + retry button
+
+frontend/src/components/upload/FileDropZone.tsx — reusable drop zone component
+frontend/src/components/upload/UploadProgress.tsx — polling progress display
+
+TASK 3: Portfolio X-Ray Dashboard (frontend/src/pages/PortfolioPage.tsx)
+
+Layout: 
+- Top row: 4 metric cards (Total Value | True XIRR | Benchmark XIRR | Annual Expense Cost)
+- Second row: Portfolio vs Benchmark line chart (Recharts LineChart, 2 lines, date X-axis)
+- Third row: Holdings table + Overlap matrix side by side
+- Fourth row: AI Rebalancing Plan section
+- Bottom: Health Score progress bar
+
+Metric Cards (frontend/src/components/portfolio/MetricCard.tsx):
+- Large number in teal
+- Comparison vs benchmark (green up arrow if beating, red down arrow if not)
+- Tooltip with explanation
+
+XIRR Line Chart (frontend/src/components/portfolio/XIRRChart.tsx):
+- X-axis: monthly dates
+- Y-axis: portfolio value in lakhs
+- Line 1: "Your Portfolio" in teal
+- Line 2: "Nifty 50" in amber (dashed)
+- Tooltip: date, your value, benchmark value, your XIRR, benchmark XIRR
+- Legend below chart
+
+Holdings Table (frontend/src/components/portfolio/HoldingsTable.tsx):
+Columns: Fund Name | Category | XIRR | Expense Ratio | Overlap Score | Action
+- Color code XIRR: green if > 12%, amber if 8-12%, red if < 8%
+- Overlap score badge: "High" (red) if > 60%, "Medium" (amber) if 30-60%, "Low" (green) if < 30%
+- Sortable columns
+
+Overlap Matrix (frontend/src/components/portfolio/OverlapMatrix.tsx):
+- CSS grid heatmap showing fund vs fund overlap %
+- Color: white (0%) → light amber → dark amber (100%)
+- Diagonal is always "-"
+
+Rebalancing Plan (frontend/src/components/portfolio/RebalancingPlan.tsx):
+- Section header: "AI Rebalancing Recommendations"
+- Summary paragraph from AI
+- Action cards: SELL (red border) | BUY (green border) | SWITCH (blue border)
+  Each card: Fund name, reason, suggested amount, priority badge
+- Disclaimer box in amber
+
+TASK 4: Tax Wizard Page (frontend/src/pages/TaxPage.tsx)
+
+Two-column layout:
+Left column — Input form:
+- If Form 16 uploaded: pre-filled fields editable by user
+- If no Form 16: manual input form
+- Fields: Annual income, HRA received, Rent paid, City type (metro/non-metro)
+  80C investments declared, 80D (health insurance), NPS contribution
+  Additional details: age, parents' age (for 80D limit)
+
+Right column — Results (appears after calculation):
+- Regime Comparison card: big numbers side by side
+  OLD REGIME: ₹X tax | NEW REGIME: ₹Y tax
+  Recommended badge on lower one
+  "You save ₹Z by choosing [regime]" in green
+- Deduction Breakdown table: Deduction | Allowed | You Declared | Gap
+  Rows with gaps highlighted in amber
+- Missed Deductions section:
+  Cards for each missed deduction: "You're missing ₹15,000 in 80D savings"
+  "Add this" CTA button
+- Tax Saving Instruments: ranked cards with risk badge, lock-in period, expected returns
+
+TASK 5: FIRE Planner Page (frontend/src/pages/FIREPage.tsx)
+
+Step-based form (3 steps):
+Step 1 — Current Situation:
+  Age, monthly income, monthly expenses, existing investments (corpus), existing SIP amount
+  Risk profile: 3 radio buttons with descriptions (Conservative/Moderate/Aggressive)
+
+Step 2 — Your Goals:
+  Retirement age selector
+  Goal builder: + Add Goal button → modal: Goal name, target amount, target year
+  Preset goals: "Child's Education" "Home Purchase" "Retirement" — click to add
+  List of added goals with edit/delete
+
+Step 3 — Results:
+  FIRE Summary card: 
+    "You need ₹X crore by age Y"
+    "You're currently on track for ₹Z crore"
+    Gap indicator with green/red color
+
+  Monthly SIP roadmap (timeline bar):
+    Horizontal timeline showing each goal
+    Each segment: goal name, SIP amount, duration
+    Color coded by goal
+
+  Asset allocation donut charts: Today vs At Retirement (Recharts PieChart)
+  
+  Gap cards in amber: Emergency Fund Gap | Insurance Gap | SIP Gap
+  
+  AI narrative section: Claude's personalized roadmap text
+  
+  Disclaimer in a styled box
+
+Write ALL components with complete, production-quality TypeScript and TailwindCSS.
+No placeholder content. Every component must render correctly.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 8 — FRONTEND AUTH & STATE
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Implement auth pages and global state.
+
+TASK 1: Auth Pages
+
+frontend/src/pages/LoginPage.tsx:
+- Centered card layout
+- Email + Password fields with validation
+- "Sign in" button with loading state
+- Error message display (invalid credentials)
+- Link to register page
+- On success: store JWT, redirect to /upload
+
+frontend/src/pages/RegisterPage.tsx:
+- Email, password, confirm password
+- Risk profile selector with descriptions:
+  Conservative: "I prioritize safety over high returns"
+  Moderate: "I'm comfortable with some risk for better returns"
+  Aggressive: "I'm fine with volatility for maximum growth potential"
+- On success: auto-login, redirect to /upload
+
+TASK 2: API Hooks (frontend/src/api/)
+
+Use React Query (TanStack Query) for all data fetching:
+
+auth.ts:
+- useLogin mutation
+- useRegister mutation
+- useCurrentUser query
+
+portfolio.ts:
+- useUploadCAMS mutation → returns task_id, starts polling
+- useTaskStatus query (enabled when task_id exists, polls every 3s)
+- useRunXRay mutation
+- usePortfolioHistory query
+
+tax.ts:
+- useUploadForm16 mutation
+- useAnalyzeTax mutation
+- useQuickTaxEstimate mutation (no Form 16)
+
+fire.ts:
+- useCreateFIREPlan mutation
+- useFIREPlans query
+
+market.ts:
+- useCurrentNAV query
+
+TASK 3: Global State (frontend/src/store/)
+
+usePortfolioStore.ts (Zustand):
+- camsTaskId: string | null
+- form16TaskId: string | null
+- portfolioResult: XRayResult | null
+- taxResult: TaxWizardResult | null
+- setCAMSTask, setForm16Task, setPortfolioResult, setTaxResult, reset
+
+TASK 4: Common Components (frontend/src/components/common/)
+
+Button.tsx: variants (primary, secondary, danger, ghost), sizes (sm, md, lg), loading state
+Card.tsx: white card with shadow, optional header, optional footer
+Badge.tsx: colors (green, amber, red, blue, gray), sizes
+Skeleton.tsx: loading placeholder matching component shape
+Modal.tsx: overlay, centered content, close on backdrop click
+Toast.tsx: success/error/info notifications, auto-dismiss 4s
+Tooltip.tsx: hover tooltip with arrow
+ProgressBar.tsx: animated progress bar with label
+
+TASK 5: Layout (frontend/src/components/common/Layout.tsx)
+
+Navbar:
+- Logo: "ET Money Mentor" in teal
+- Nav links: Upload | Portfolio | Tax | FIRE Planner
+- Right: User email + logout button
+- Mobile: hamburger menu
+
+Footer:
+- Disclaimer text: "This tool is for educational purposes only..."
+- Links: Privacy | Terms
+- "Built for ET AI Hackathon 2026"
+
+Write complete TypeScript code for all files.
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 9 — TESTS
+# ════════════════════════════════════════════
+
+```
+Continue building AI Money Mentor. Write comprehensive tests.
+
+TASK 1: Parser Tests (backend/tests/test_parsers.py)
+
+Write pytest tests for:
+
+test_xirr_calculation:
+  - Test with known cashflows: invest ₹1L on 1-Jan-2020, current value ₹1.61L on 1-Jan-2024 → XIRR ≈ 12.9%
+  - Test SIP: 12 monthly purchases of ₹10K, current value ₹1.35L → verify XIRR in reasonable range
+  - Test edge case: single day investment = no XIRR (raise ValueError)
+
+test_tax_old_regime:
+  - Salary 12L, 80C 1.5L, 80D 25K, standard deduction 50K → taxable income 9.25L → tax = 1,17,000 + cess
+  - Salary 6L, 80C 1.5L → verify zero tax after deductions (u/s 87A rebate)
+  - Salary 60L → verify surcharge applied (10%)
+
+test_tax_new_regime:
+  - Income 12L → verify zero tax (87A rebate in new regime)
+  - Income 12.1L → verify marginal relief applied correctly
+  - Income 15L → verify correct slab calculation
+
+test_fire_math:
+  - test_future_value: FV(100000, 0.12, 10) ≈ 310585
+  - test_sip_required: to accumulate 1Cr in 20 years at 12% → SIP ≈ 10,109/month
+  - test_retirement_corpus: 30K/month expenses, 30 years to retire, 30 years in retirement → calculate corpus
+
+test_overlap_calculation:
+  - Fund A holds: [RELIANCE, TCS, INFY, HDFC, ICICI] (5 stocks)
+  - Fund B holds: [RELIANCE, TCS, WIPRO, HCL, BAJAJ] (5 stocks)
+  - Overlap = 2/8 = 25%
+
+TASK 2: API Tests (backend/tests/test_api.py)
+
+Use pytest-asyncio + httpx AsyncClient:
+
+test_auth_register_success: POST /auth/register → 201 with token
+test_auth_register_duplicate_email: POST same email → 400
+test_auth_login_success: POST /auth/login → 200 with token
+test_auth_login_wrong_password: POST → 401
+test_auth_protected_route_no_token: GET /auth/me → 401
+test_auth_protected_route_valid_token: GET /auth/me → 200
+
+test_upload_invalid_file_type: upload .txt file to /parse/cams → 422
+test_upload_file_too_large: upload 11MB file → 413
+test_task_status_not_found: GET /tasks/fake-id → 404
+test_quick_tax_estimate: POST /tax/quick-estimate {income: 800000} → 200 with both regimes
+
+test_fire_plan_basic:
+  POST /fire/plan with:
+  {age: 30, monthly_income: 80000, monthly_expenses: 40000, existing_corpus: 500000,
+   retirement_age: 55, risk_profile: "moderate", goals: [{name: "Retirement", target_year: 2049}]}
+  → 200 with valid FIREPlan including non-zero sip amounts
+
+TASK 3: Agent Tests (backend/tests/test_agents.py)
+
+Use unittest.mock to mock LLM calls and market data:
+
+test_mf_xray_agent_mock:
+  - Mock CAMSParseResult with 3 sample schemes
+  - Mock MarketDataService.get_current_nav() → fixed values
+  - Mock MarketDataService.get_fund_portfolio() → sample holdings
+  - Mock Anthropic client → return valid rebalancing JSON
+  - Assert XRayResult has non-null overall_xirr, health_score in 0-100
+
+test_tax_agent_basic:
+  - Form16ParseResult with gross_salary=1200000, declared_80c=60000
+  - Assert 80C missed_deduction = 90000 (gap to 150000)
+  - Assert old_regime.total_tax < new_regime.total_tax (for this income + deductions)
+
+test_fire_agent_goal_plan:
+  - FIREInputs with single goal: home purchase 50L in 5 years
+  - Assert sip_required > 0
+  - Assert inflation_adjusted_target > 50L (inflation adjustment applied)
+
+Write all tests with proper fixtures, mocking, and assertions.
+Use conftest.py for shared fixtures (test DB, test client, sample data).
+```
+
+---
+
+# ════════════════════════════════════════════
+# PHASE 10 — FINAL POLISH & DEPLOYMENT
+# ════════════════════════════════════════════
+
+```
+Final phase of AI Money Mentor. Polish, error handling, and deployment setup.
+
+TASK 1: Error Handling
+
+backend/app/core/exceptions.py — Custom exception classes:
+- PDFParseError(message, file_name)
+- XIRRCalculationError(message)  
+- MarketDataUnavailableError(service_name)
+- LLMResponseError(agent_name, raw_response)
+- InsufficientDataError(message)
+
+Global exception handler in main.py:
+- All exceptions → structured JSON: {error, message, request_id}
+- Log all 500 errors to console with full traceback
+- Never expose internal error details to client
+
+Frontend error boundaries:
+- Wrap PortfolioPage, TaxPage, FIREPage in React ErrorBoundary
+- Fallback UI: "Something went wrong. Your data is safe." + retry button
+
+TASK 2: Loading States
+
+Every async operation in frontend must have:
+- Skeleton loader matching the actual content shape (not generic spinner)
+- Realistic loading messages: "Fetching current NAVs from AMFI..." not just "Loading..."
+- Timeout message if > 30s: "This is taking longer than usual. We're still working on it."
+- Cancel button that aborts the request
+
+TASK 3: Mobile Responsiveness
+
+Audit all pages for 375px (iPhone SE) viewport:
+- PortfolioPage: stack metric cards 2x2, make Holdings table horizontally scrollable
+- TaxPage: single column, form fields full width
+- FIREPage: step-by-step wizard on mobile, full layout on desktop
+- Navbar: hamburger menu with slide-in drawer
+- All tables: horizontal scroll with sticky first column
+
+TASK 4: Demo Mode
+
+Add a "Try Demo" button on the homepage that loads sample data without requiring upload.
+frontend/src/data/demo/
+  - sample_portfolio.json — realistic 5-fund portfolio (HDFC, Mirae, Axis, Parag Parikh, Mirae Debt)
+  - sample_tax.json — realistic Form 16 for ₹12L salary
+  - sample_fire.json — 30-year-old with 2 goals
+
+Demo mode banner: "You're viewing sample data. Upload your own files for personalized analysis."
+
+TASK 5: Production Dockerfile
+
+backend/Dockerfile:
+FROM python:3.11-slim
+- Multi-stage build
+- Install system deps for pdfplumber and camelot (poppler-utils, libgl1)
+- Non-root user
+- Health check endpoint
+
+frontend/Dockerfile:
+FROM node:20-alpine
+- Build stage: npm ci + npm run build
+- Serve stage: nginx with SPA routing (try_files $uri $uri/ /index.html)
+
+TASK 6: README.md
+
+Complete README with:
+
+## ET AI Hackathon 2026 — PS 9: AI Money Mentor
+
+### What it does
+[Brief description of all 3 features]
+
+### Live Demo
+URL: [deployed URL]
+Demo credentials: demo@example.com / hackathon2026
+
+### Setup Instructions
+Prerequisites: Docker, Docker Compose, Anthropic API key
+
+```bash
+git clone [repo]
+cd ai-money-mentor
+cp .env.example .env
+# Edit .env: add ANTHROPIC_API_KEY
+docker compose up --build
+# Frontend: http://localhost:5173
+# Backend: http://localhost:8000
+# API docs: http://localhost:8000/docs
+```
+
+### Architecture
+[Brief description of agent architecture]
+
+### Team
+[Names and roles]
+
+TASK 7: Environment Variables (.env.example)
+
+DATABASE_URL=postgresql+asyncpg://postgres:password@localhost:5432/money_mentor
+REDIS_URL=redis://localhost:6379/0
+SECRET_KEY=your-super-secret-jwt-key-change-in-production
+ANTHROPIC_API_KEY=sk-ant-...
+OPENAI_API_KEY=sk-... (optional fallback)
+AMFI_API_BASE=https://api.mfapi.in
+CELERY_BROKER_URL=redis://localhost:6379/1
+CELERY_RESULT_BACKEND=redis://localhost:6379/2
+MAX_PDF_SIZE_MB=10
+JWT_EXPIRE_HOURS=24
+ENVIRONMENT=development
+
+VITE_API_URL=http://localhost:8000
+VITE_APP_NAME=ET Money Mentor
+
+TASK 8: GitHub Actions CI (.github/workflows/ci.yml)
+
+On push and PR:
+1. Backend job:
+   - Setup Python 3.11
+   - pip install -r requirements.txt
+   - Run ruff linting
+   - Run mypy type checking
+   - Run pytest with coverage
+   - Fail PR if coverage < 60%
+
+2. Frontend job:
+   - Setup Node 20
+   - npm ci
+   - Run TypeScript compiler (tsc --noEmit)
+   - Run ESLint
+   - npm run build (verify build succeeds)
+
+Write all files with complete content. The project should be fully runnable after this phase.
+```
+
+---
+
+# ════════════════════════════════════════════
+# BONUS — PITCH VIDEO SCRIPT
+# ════════════════════════════════════════════
+
+Use this script for your 3-minute pitch video:
+
+```
+[0:00–0:20] HOOK
+"95% of Indians have no financial plan. A financial advisor costs ₹25,000 a year.
+We built an AI that does it for free in 60 seconds. Let me show you."
+
+[0:20–0:45] PROBLEM
+"14 crore Indians have demat accounts. Most of them don't know their actual returns.
+They're paying for 4 funds that hold the exact same stocks.
+They're missing ₹15,000 in tax deductions every year.
+ET has the data. We built the intelligence layer."
+
+[0:45–2:00] LIVE DEMO
+[Upload real CAMS statement — show parsing in real time]
+"I'm uploading my actual mutual fund statement. In about 8 seconds..."
+[Dashboard appears]
+"My true XIRR across all funds — 11.4%. Nifty 50 returned 14.2% over the same period.
+These two funds — HDFC Mid Cap and Mirae Emerging Bluechip — are 72% overlapping.
+I'm essentially paying expense ratio twice for the same stocks.
+The AI is recommending I consolidate into one fund and redirect ₹5,000/month to a small-cap."
+
+[Show Tax Wizard briefly]
+"In Tax Wizard, I uploaded my Form 16. It found ₹90,000 in unused 80C deductions
+and recommended ELSS funds that could save me ₹28,000 in tax this year."
+
+[2:00–2:30] IMPACT
+"For ET, this converts passive readers into engaged financial decision-makers.
+Every recommendation is a cross-sell opportunity — mutual funds, insurance, NPS.
+At 1% adoption of ET's 50M users → 5 lakh people getting free financial planning.
+₹105 crore in recovered returns. ₹12.5 crore in partner commission potential."
+
+[2:30–3:00] CLOSE
+"This is PS 9 — AI Money Mentor. Built in 13 days.
+Three agents. One orchestrator. Fully deployed.
+Try it at [URL]. Upload your own CAMS statement.
+Questions?"
+```
+
+---
+
+# ════════════════════════════════════════════
+# QUICK REFERENCE CHEATSHEET
+# ════════════════════════════════════════════
+
+## Key API Endpoints
+POST   /api/auth/register           → Create account
+POST   /api/auth/login              → Get JWT token
+POST   /api/parse/cams              → Upload CAMS PDF → task_id
+POST   /api/parse/form16            → Upload Form 16 → task_id
+GET    /api/tasks/{id}              → Poll task status
+POST   /api/portfolio/xray          → Run X-Ray → XRayResult
+POST   /api/tax/analyze             → Run Tax Wizard → TaxWizardResult
+POST   /api/tax/quick-estimate      → Quick tax (no Form 16)
+POST   /api/fire/plan               → Run FIRE Planner → FIREPlan
+
+## Key Technologies
+Backend:  Python 3.11, FastAPI, SQLAlchemy 2.0, Celery, Redis, asyncpg
+Parsing:  pdfplumber, camelot-py, Anthropic API (fallback)
+AI:       LangChain, Anthropic Claude claude-sonnet-4-6
+Math:     scipy (XIRR), numpy (projections)
+Frontend: React 18, TypeScript, Vite, TailwindCSS, Recharts, Zustand
+DB:       PostgreSQL, Redis
+Infra:    Docker Compose, GitHub Actions, Railway/Render, Vercel
+
+## XIRR Formula (core)
+scipy.optimize.brentq(npv_func, -0.99, 10.0)
+where npv_func(r) = sum(cf / (1+r)^(days/365) for each cashflow)
+
+## Tax Slabs FY 2025-26 New Regime
+0-4L: 0% | 4-8L: 5% | 8-12L: 10% | 12-16L: 15%
+16-20L: 20% | 20-24L: 25% | 24L+: 30%
++ 4% health & education cess on all
+87A rebate: zero tax if taxable income ≤ 12L
+
+## Asset Allocation Formula
+Equity % = 100 - age (min 30%, max 90%)
+Gold = 5-10%
+Debt = remainder
+Adjust ±10% for risk profile
+
+## Impact Numbers to Remember
+14 crore demat accounts in India
+95% Indians have no financial plan
+₹25,000+/year cost of a human financial advisor
+50M ET Markets monthly active users
+1% adoption = 500,000 users
+Average portfolio loss from fund overlap/expense drag: ~1.2% annually
+Tax savings found by Tax Wizard: avg ₹8,000–₹25,000/year
+
+---
+
+END OF MASTER BUILD PROMPT
+ET AI Hackathon 2026 | PS 9 — AI Money Mentor
+Good luck. Build something that makes people say:
+"I can't believe this was free."

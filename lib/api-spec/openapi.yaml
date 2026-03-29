@@ -1,0 +1,763 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: AI Money Mentor API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: portfolio
+    description: MF Portfolio X-Ray operations
+  - name: tax
+    description: Tax Wizard operations
+  - name: fire
+    description: FIRE Path Planner operations
+  - name: market
+    description: Market data operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /portfolio/analyze:
+    post:
+      operationId: analyzePortfolio
+      tags: [portfolio]
+      summary: Analyze CAMS/KFintech PDF portfolio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PortfolioAnalyzeRequest"
+      responses:
+        "200":
+          description: Portfolio analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioAnalysisResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /portfolio/upload:
+    post:
+      operationId: uploadPortfolioPdf
+      tags: [portfolio]
+      summary: Upload CAMS/KFintech PDF for parsing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PdfUploadRequest"
+      responses:
+        "200":
+          description: Parsed and analyzed portfolio
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioAnalysisResult"
+        "400":
+          description: Parse error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /tax/analyze:
+    post:
+      operationId: analyzeTax
+      tags: [tax]
+      summary: Analyze Form 16 for tax optimization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaxAnalyzeRequest"
+      responses:
+        "200":
+          description: Tax analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxAnalysisResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /tax/upload:
+    post:
+      operationId: uploadForm16Pdf
+      tags: [tax]
+      summary: Upload Form 16 PDF for tax analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PdfUploadRequest"
+      responses:
+        "200":
+          description: Tax analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxAnalysisResult"
+        "400":
+          description: Parse error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /fire/plan:
+    post:
+      operationId: createFirePlan
+      tags: [fire]
+      summary: Generate FIRE path plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FirePlanRequest"
+      responses:
+        "200":
+          description: FIRE plan result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FirePlanResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /market/nav/{isin}:
+    get:
+      operationId: getNavByIsin
+      tags: [market]
+      summary: Get current NAV for a fund ISIN
+      parameters:
+        - name: isin
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: NAV data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NavData"
+        "404":
+          description: ISIN not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    PdfUploadRequest:
+      type: object
+      properties:
+        pdfBase64:
+          type: string
+          description: Base64-encoded PDF content
+        fileName:
+          type: string
+      required:
+        - pdfBase64
+        - fileName
+
+    PortfolioAnalyzeRequest:
+      type: object
+      properties:
+        schemes:
+          type: array
+          items:
+            $ref: "#/components/schemas/SchemeHolding"
+      required:
+        - schemes
+
+    SchemeHolding:
+      type: object
+      properties:
+        isin:
+          type: string
+          nullable: true
+        schemeName:
+          type: string
+        amc:
+          type: string
+        category:
+          type: string
+          nullable: true
+        folioNumber:
+          type: string
+        currentUnits:
+          type: number
+        currentNav:
+          type: number
+          nullable: true
+        currentValue:
+          type: number
+          nullable: true
+        purchaseCost:
+          type: number
+        xirr:
+          type: number
+          nullable: true
+        expenseRatio:
+          type: number
+          nullable: true
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+      required:
+        - schemeName
+        - amc
+        - folioNumber
+        - currentUnits
+        - purchaseCost
+        - transactions
+
+    Transaction:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        type:
+          type: string
+          enum: [purchase, redemption, switch_in, switch_out, dividend, sip]
+        amount:
+          type: number
+        units:
+          type: number
+        nav:
+          type: number
+        unitBalance:
+          type: number
+      required:
+        - date
+        - type
+        - amount
+        - units
+        - nav
+        - unitBalance
+
+    PortfolioAnalysisResult:
+      type: object
+      properties:
+        schemes:
+          type: array
+          items:
+            $ref: "#/components/schemas/SchemeHolding"
+        totalInvested:
+          type: number
+        totalCurrentValue:
+          type: number
+        overallXirr:
+          type: number
+        benchmarkXirr:
+          type: number
+        expenseRatioDrag:
+          type: number
+        overlapMatrix:
+          type: array
+          items:
+            $ref: "#/components/schemas/FundOverlap"
+        rebalancingPlan:
+          type: array
+          items:
+            $ref: "#/components/schemas/RebalancingAction"
+        aiInsights:
+          type: string
+        asOfDate:
+          type: string
+        investorName:
+          type: string
+          nullable: true
+        agentRunId:
+          type: string
+          nullable: true
+        processingWarnings:
+          type: array
+          items:
+            type: string
+      required:
+        - schemes
+        - totalInvested
+        - totalCurrentValue
+        - overallXirr
+        - benchmarkXirr
+        - expenseRatioDrag
+        - overlapMatrix
+        - rebalancingPlan
+        - aiInsights
+        - asOfDate
+
+    FundOverlap:
+      type: object
+      properties:
+        fund1:
+          type: string
+        fund2:
+          type: string
+        overlapPercent:
+          type: number
+        commonStocks:
+          type: integer
+      required:
+        - fund1
+        - fund2
+        - overlapPercent
+        - commonStocks
+
+    RebalancingAction:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [buy, sell, hold, switch]
+        schemeName:
+          type: string
+        reason:
+          type: string
+        suggestedAmount:
+          type: number
+          nullable: true
+        priority:
+          type: string
+          enum: [high, medium, low]
+      required:
+        - action
+        - schemeName
+        - reason
+        - priority
+
+    TaxAnalyzeRequest:
+      type: object
+      properties:
+        grossSalary:
+          type: number
+        basicSalary:
+          type: number
+        hraReceived:
+          type: number
+        specialAllowance:
+          type: number
+        tdsDeducted:
+          type: number
+        employerPf:
+          type: number
+        employeePf:
+          type: number
+        declared80c:
+          type: number
+        declared80d:
+          type: number
+        declaredHraExemption:
+          type: number
+        financialYear:
+          type: string
+        otherDeductions:
+          type: object
+          additionalProperties:
+            type: number
+      required:
+        - grossSalary
+        - basicSalary
+        - tdsDeducted
+        - financialYear
+
+    TaxAnalysisResult:
+      type: object
+      properties:
+        financialYear:
+          type: string
+        grossSalary:
+          type: number
+        oldRegime:
+          $ref: "#/components/schemas/TaxRegimeResult"
+        newRegime:
+          $ref: "#/components/schemas/TaxRegimeResult"
+        recommendation:
+          type: string
+          enum: [old, new]
+        taxSavings:
+          type: number
+        missedDeductions:
+          type: array
+          items:
+            $ref: "#/components/schemas/MissedDeduction"
+        taxSavingInstruments:
+          type: array
+          items:
+            $ref: "#/components/schemas/TaxSavingInstrument"
+        aiInsights:
+          type: string
+        agentRunId:
+          type: string
+          nullable: true
+        processingWarnings:
+          type: array
+          items:
+            type: string
+      required:
+        - financialYear
+        - grossSalary
+        - oldRegime
+        - newRegime
+        - recommendation
+        - taxSavings
+        - missedDeductions
+        - taxSavingInstruments
+        - aiInsights
+
+    TaxRegimeResult:
+      type: object
+      properties:
+        grossIncome:
+          type: number
+        totalDeductions:
+          type: number
+        taxableIncome:
+          type: number
+        taxBeforeRebate:
+          type: number
+        rebate87a:
+          type: number
+        surcharge:
+          type: number
+        cess:
+          type: number
+        totalTax:
+          type: number
+        effectiveTaxRate:
+          type: number
+        deductionBreakdown:
+          type: object
+          additionalProperties:
+            type: number
+      required:
+        - grossIncome
+        - totalDeductions
+        - taxableIncome
+        - taxBeforeRebate
+        - rebate87a
+        - surcharge
+        - cess
+        - totalTax
+        - effectiveTaxRate
+        - deductionBreakdown
+
+    MissedDeduction:
+      type: object
+      properties:
+        section:
+          type: string
+        description:
+          type: string
+        maxLimit:
+          type: number
+        currentAmount:
+          type: number
+        potentialSaving:
+          type: number
+        instruments:
+          type: array
+          items:
+            type: string
+      required:
+        - section
+        - description
+        - maxLimit
+        - currentAmount
+        - potentialSaving
+        - instruments
+
+    TaxSavingInstrument:
+      type: object
+      properties:
+        name:
+          type: string
+        section:
+          type: string
+        maxDeduction:
+          type: number
+        expectedReturn:
+          type: string
+        lockInPeriod:
+          type: string
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        liquidity:
+          type: string
+          enum: [low, medium, high]
+        rank:
+          type: integer
+      required:
+        - name
+        - section
+        - maxDeduction
+        - expectedReturn
+        - lockInPeriod
+        - riskLevel
+        - liquidity
+        - rank
+
+    FirePlanRequest:
+      type: object
+      properties:
+        currentAge:
+          type: integer
+        retirementAge:
+          type: integer
+        monthlyIncome:
+          type: number
+        monthlyExpenses:
+          type: number
+        existingCorpus:
+          type: number
+        riskProfile:
+          type: string
+          enum: [conservative, moderate, aggressive]
+        goals:
+          type: array
+          items:
+            $ref: "#/components/schemas/FinancialGoal"
+        inflationRate:
+          type: number
+          default: 6.0
+        expectedReturnEquity:
+          type: number
+          default: 12.0
+        expectedReturnDebt:
+          type: number
+          default: 7.0
+      required:
+        - currentAge
+        - retirementAge
+        - monthlyIncome
+        - monthlyExpenses
+        - existingCorpus
+        - riskProfile
+        - goals
+
+    FinancialGoal:
+      type: object
+      properties:
+        name:
+          type: string
+        targetAmount:
+          type: number
+        targetYear:
+          type: integer
+        priority:
+          type: string
+          enum: [essential, important, nice_to_have]
+      required:
+        - name
+        - targetAmount
+        - targetYear
+        - priority
+
+    FirePlanResult:
+      type: object
+      properties:
+        currentAge:
+          type: integer
+        retirementAge:
+          type: integer
+        fireCorpusNeeded:
+          type: number
+        currentCorpus:
+          type: number
+        monthlyInvestmentRequired:
+          type: number
+        projectedCorpusAtRetirement:
+          type: number
+        yearsToRetirement:
+          type: integer
+        sipRoadmap:
+          type: array
+          items:
+            $ref: "#/components/schemas/SipMilestone"
+        assetAllocationPlan:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssetAllocation"
+        goalProgress:
+          type: array
+          items:
+            $ref: "#/components/schemas/GoalProgress"
+        emergencyFundGap:
+          type: number
+        insuranceGap:
+          type: number
+        taxSavingShortfall:
+          type: number
+        aiInsights:
+          type: string
+        agentRunId:
+          type: string
+          nullable: true
+        processingWarnings:
+          type: array
+          items:
+            type: string
+      required:
+        - currentAge
+        - retirementAge
+        - fireCorpusNeeded
+        - currentCorpus
+        - monthlyInvestmentRequired
+        - projectedCorpusAtRetirement
+        - yearsToRetirement
+        - sipRoadmap
+        - assetAllocationPlan
+        - goalProgress
+        - emergencyFundGap
+        - insuranceGap
+        - taxSavingShortfall
+        - aiInsights
+
+    SipMilestone:
+      type: object
+      properties:
+        year:
+          type: integer
+        age:
+          type: integer
+        monthlySip:
+          type: number
+        projectedCorpus:
+          type: number
+        equityPercent:
+          type: number
+        debtPercent:
+          type: number
+        goldPercent:
+          type: number
+        milestone:
+          type: string
+          nullable: true
+      required:
+        - year
+        - age
+        - monthlySip
+        - projectedCorpus
+        - equityPercent
+        - debtPercent
+        - goldPercent
+
+    AssetAllocation:
+      type: object
+      properties:
+        ageRange:
+          type: string
+        equity:
+          type: number
+        debt:
+          type: number
+        gold:
+          type: number
+        rationale:
+          type: string
+      required:
+        - ageRange
+        - equity
+        - debt
+        - gold
+        - rationale
+
+    GoalProgress:
+      type: object
+      properties:
+        goalName:
+          type: string
+        targetAmount:
+          type: number
+        targetYear:
+          type: integer
+        projectedAmount:
+          type: number
+        monthlySipNeeded:
+          type: number
+        onTrack:
+          type: boolean
+      required:
+        - goalName
+        - targetAmount
+        - targetYear
+        - projectedAmount
+        - monthlySipNeeded
+        - onTrack
+
+    NavData:
+      type: object
+      properties:
+        isin:
+          type: string
+        schemeName:
+          type: string
+        nav:
+          type: number
+        date:
+          type: string
+        amc:
+          type: string
+      required:
+        - isin
+        - schemeName
+        - nav
+        - date
+        - amc
